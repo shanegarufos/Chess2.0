@@ -2560,7 +2560,7 @@ body[data-realm="dice"] #realmGame #diceFaces .die .crystalPiece img{max-width:1
 <style id="mm-cosmic-studio">/* Illustrated artwork dice stage. Three dice retain the actual concept tray composition. */
 body[data-realm="dice"] #realmGame #diceFaces[data-art-skin][data-count="3"]{
  position:relative!important;display:block!important;aspect-ratio:732/330!important;width:100%!important;padding:0!important;
- min-height:0!important;height:auto!important;background:var(--art-stage) center/100% 100% no-repeat!important;overflow:hidden!important;
+ min-height:0!important;height:auto!important;background:radial-gradient(ellipse at 50% 78%,#5237a855,transparent 65%),linear-gradient(180deg,#030814,#070c24)!important;overflow:visible!important;
 }
 body[data-realm="dice"] #realmGame #diceFaces[data-art-skin][data-count="3"]:before,
 body[data-realm="dice"] #realmGame #diceFaces[data-art-skin][data-count="3"]:after{display:none!important}
@@ -2572,7 +2572,7 @@ body[data-realm="dice"] #realmGame #diceFaces[data-art-skin][data-count="3"] .di
 body[data-realm="dice"] #realmGame #diceFaces[data-art-skin][data-count="3"] .die:nth-child(3){left:66.2%!important}
 body[data-realm="dice"] #realmGame #diceFaces[data-art-skin] .die .crystalDieArt{filter:none!important;overflow:visible!important}
 .artShell{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;clip-path:polygon(48% 1%,54% 1%,96% 31%,100% 39%,94% 75%,51% 99%,44% 99%,8% 77%,1% 42%,3% 32%)}
-#diceFaces[data-count="3"] .artShell{display:none}
+#diceFaces[data-count="3"] .artShell{display:block!important}
 .artVolume{position:absolute;inset:0;overflow:hidden;clip-path:polygon(48% 2%,55% 2%,95% 33%,98% 40%,91% 74%,52% 98%,46% 98%,10% 76%,2% 41%,6% 32%);pointer-events:none}
 .artGalaxy{position:absolute;left:15%;top:32%;width:70%;height:65%;object-fit:contain;mix-blend-mode:screen;opacity:.48;transform-origin:50% 50%;animation:artGalaxySpin 19s linear infinite;animation-delay:var(--galaxy-phase,0s)}
 .artNebula{position:absolute;left:4%;top:9%;width:92%;height:90%;object-fit:cover;mix-blend-mode:screen;opacity:.20;animation:artNebulaMove 13s ease-in-out infinite alternate;animation-delay:var(--nebula-phase,0s)}
@@ -2647,4 +2647,9 @@ body:not([data-realm="dice"]) #realmGame .realmHeader{grid-template-columns:68px
 </style><script id="mm-cinematic-dice-roll-script">
 (()=>{const prior=paintDice;let last=null,start=0;paintDice=function(s,end){const pulse=rollPulse;prior(s,end);const tray=$('diceFaces');if(!tray||!s.diceMode||reviewView||realmHomeOpen){last=null;start=0;return;}const sig=s.dice?JSON.stringify([gameId,s.t,s.full,s.rolls]):null;const fresh=!!sig&&(pulse||(sig!==last&&s.used===0));last=sig;if(!config.diceMotion||prefs.motion===false||visual.quality==='low'||matchMedia('(prefers-reduced-motion: reduce)').matches){start=0;return;}const now=performance.now();if(fresh)start=now;if(!start||now-start>=825)return;tray.querySelectorAll('.crystalDieArt').forEach((art,i)=>{if(art.classList.contains('mmRollingArt'))return;const elapsed=now-start-i*30;if(elapsed>=720)return;art.style.setProperty('--mm-roll-delay',(-elapsed)+'ms');art.style.setProperty('--mm-dx',(i%2?12:-12)+'px');art.classList.add('mmRollingArt');art.addEventListener('animationend',e=>{if(e.animationName==='mmCinematicRoll')art.classList.remove('mmRollingArt');});});};})();
 </script>
-</body></html>
+<style id="mm-whole-dice-fix">
+body[data-realm="dice"] #realmGame #diceFaces[data-art-skin][data-count="3"]:before{display:block!important;content:"";position:absolute;left:1%!important;right:1%!important;bottom:7%!important;height:30%!important;border-radius:50%;background:radial-gradient(ellipse,#6c39db44,#163f7d55 65%,#52dcff66 74%,transparent 76%)!important;border:1px solid #62dfff;box-shadow:0 0 10px #47baff,inset 0 0 10px #874dff;pointer-events:none;animation:none!important;filter:none!important}
+body[data-realm="dice"] #realmGame #diceFaces[data-art-skin] .die .crystalDieArt.mmRollingArt{animation:mmCinematicRoll .72s linear both!important;animation-delay:var(--mm-roll-delay,0ms)!important;transform-origin:50% 50%!important}
+body[data-realm="dice"] #realmGame #diceFaces[data-art-skin] .die{overflow:visible!important}
+@media(prefers-reduced-motion:reduce){body[data-realm="dice"] #realmGame #diceFaces[data-art-skin] .die .crystalDieArt.mmRollingArt{animation:none!important}}
+</style></body></html>
